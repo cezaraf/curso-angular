@@ -1,0 +1,32 @@
+<h1>TIPOS DE EXAME</h1>
+
+
+<table width="100%" border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>CÓDIGO</th>
+      <th>NOME</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (tipoExame of tiposExame()?.content; track tipoExame.id) {
+      <tr>
+        <td>{{tipoExame.id}}</td>
+        <td>{{tipoExame.codigo}}</td>
+        <td>{{tipoExame.nome}}</td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3" align="center">
+        <button [disabled]="ehParaExibirBotaoAnterior()" (click)="paginaAnterior()">ANTERIOR</button>
+        &nbsp;|&nbsp;
+        <button [disabled]="ehParaExibirBotaoProximo()" (click)="proximaPagina()">PRÓXIMO</button>
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+
