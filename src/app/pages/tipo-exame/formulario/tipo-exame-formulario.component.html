@@ -1,0 +1,50 @@
+<h1>Cadastro de Tipo de Exame</h1>
+
+<form (submit)="enviar($event)" >
+  <table style="margin-left: auto; margin-right: auto; width: 60%">
+    <tr>
+      <td>Código:</td>
+      <td>
+        <input style="width: 100%" type="number" [formField]="formulario.codigo" />
+        @if (formulario.codigo().invalid()) {
+            @for (erro of formulario.codigo().errors(); track $index) {
+              <small>{{erro.message}}</small>
+            }
+        } @else {
+          <small>código válido</small>
+        }
+      </td>
+    </tr>
+    <tr>
+      <td>Nome:</td>
+      <td>
+        <input style="width: 100%" type="text" [formField]="formulario.nome"/>
+        @if (formulario.nome().invalid()) {
+            @for (erro of formulario.nome().errors(); track $index) {
+              <small>{{erro.message}}</small>
+            }
+        } @else {
+          <small>nome válido</small>
+        }
+      </td>
+    </tr>
+    <tr>
+      <td>Descrição:</td>
+      <td>
+        <textarea style="width: 100%" rows="5" [formField]="formulario.descricao"></textarea>
+        @if (formulario.descricao().invalid()) {
+            @for (erro of formulario.descricao().errors(); track $index) {
+              <small>{{erro.message}}</small>
+            }
+        } @else {
+          <small>descrição válida</small>
+        }
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="text-align: center">
+        <button type="submit" [disabled]="formulario().invalid()">SALVAR</button>
+      </td>
+    </tr>
+  </table>
+</form>

@@ -13,7 +13,23 @@ export const routes: Routes = [
       {
         path: 'tipo-exame',
         title: 'Tipo de exame',
-        loadComponent: () => import('./pages/tipo-exame/tipo-exame.component').then((m) => m.TipoExameComponent),
+        loadComponent: () => import('./pages/tipo-exame/listagem/tipo-exame-listagem.component').then((m) => m.TipoExameListagemComponent),
+      },
+      {
+        path: 'tipo-exame/novo',
+        title: 'Cadastro de Tipo de Exame',
+        data: {
+          role: "1234"
+        },
+        loadComponent: () => import('./pages/tipo-exame/formulario/tipo-exame-formulario.component').then((m) => m.TipoExameFormularioComponent),
+      },
+      {
+        path: 'tipo-exame/:id',
+        title: 'Edição de Tipo de Exame',
+        data: {
+          role: "1234"
+        },
+        loadComponent: () => import('./pages/tipo-exame/formulario/tipo-exame-formulario.component').then((m) => m.TipoExameFormularioComponent),
       },
       {
         path: 'paciente',

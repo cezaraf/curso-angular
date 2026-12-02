@@ -1,0 +1,53 @@
+<h1>TIPOS DE EXAME</h1>
+
+<div style="text-align: right">
+  <button routerLink="/tipo-exame/novo">NOVO TIPO DE EXAME</button>
+</div>
+
+<table width="100%" border="1">
+  <thead>
+  <tr>
+    <th width="50px">
+      <div>CÓDIGO</div>
+      <div>
+        <input style="width: 100%" #inputFiltroCodigo type="number" (keyup)="filtrar('codigo', inputFiltroCodigo)">
+      </div>
+    </th>
+    <th>
+      <div>NOME</div>
+      <div>
+        <input style="width: 100%" #inputFiltroNome type="text" (keyup)="filtrar('nome', inputFiltroNome)">
+      </div>
+    </th>
+    <th width="75px">#</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (tipoExame of tiposExame()?.content; track tipoExame.id) {
+      <tr>
+        <td>{{ tipoExame.codigo }}</td>
+        <td>{{ tipoExame.nome }}</td>
+        <td align="center">
+          <button (click)="editar(tipoExame)">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+          &nbsp;
+          <button (click)="excluir(tipoExame)">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+  <tr>
+    <td colspan="4" align="center">
+      <button [disabled]="ehParaExibirBotaoAnterior()" (click)="paginaAnterior()">ANTERIOR</button>
+      &nbsp;|&nbsp;
+      <button [disabled]="ehParaExibirBotaoProximo()" (click)="proximaPagina()">PRÓXIMO</button>
+    </td>
+  </tr>
+  </tfoot>
+</table>
+
+

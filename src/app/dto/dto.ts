@@ -20,7 +20,7 @@ export interface Page<T> {
 
 export const PAGEABLE_DEFAULT: Pageable = {
   page: 0,
-  size: 1
+  size: 10
 }
 
 export interface Pageable {
@@ -34,4 +34,9 @@ export interface TipoExame {
   codigo: string
   nome: string
   descricao: string
+}
+
+export interface TipoExameFiltro {
+  nome?: string | null,
+  codigo?: string | null
 }
