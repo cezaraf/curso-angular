@@ -1,0 +1,29 @@
+.coluna-nome {
+  width: 240px;
+}
+
+.coluna-tipo-exame {
+  width: 240px;
+}
+
+.coluna-descricao {
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coluna-acoes {
+  width: 150px;
+}
+
+@media (max-width: 576px) {
+  .coluna-nome,
+  .coluna-tipo-exame,
+  .coluna-descricao,
+  .coluna-acoes {
+    width: auto;
+    max-width: none;
+    white-space: normal;
+  }
+}

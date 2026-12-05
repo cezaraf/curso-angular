@@ -1,0 +1,24 @@
+.coluna-data {
+  width: 190px;
+  font-variant-numeric: tabular-nums;
+}
+
+.coluna-paciente {
+  width: 260px;
+}
+
+.coluna-acoes {
+  width: 150px;
+}
+
+@media (max-width: 576px) {
+  .coluna-data,
+  .coluna-paciente,
+  .coluna-acoes {
+    width: auto;
+  }
+
+  .badges-lista {
+    justify-content: flex-end;
+  }
+}

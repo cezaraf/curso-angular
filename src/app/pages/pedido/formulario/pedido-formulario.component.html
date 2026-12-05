@@ -1,0 +1,130 @@
+<section class="formulario-wrapper" aria-label="Formulário de pedido">
+  <form class="formulario-card" (submit)="enviar($event)" novalidate>
+    <div class="formulario-card-cabecalho">
+      <h3 class="formulario-card-titulo">Dados do pedido</h3>
+    </div>
+
+    <div class="formulario-card-corpo">
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="
+            formulario.dataPedido().dirty() && formulario.dataPedido().invalid()
+          "
+        >
+          <label class="input-group-text" for="dataPedido">Data</label>
+          <input
+            id="dataPedido"
+            class="form-control"
+            type="date"
+            [formField]="formulario.dataPedido"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.dataPedido().dirty() &&
+            formulario.dataPedido().invalid() &&
+            formulario.dataPedido().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="
+            formulario.paciente().dirty() && formulario.paciente().invalid()
+          "
+        >
+          <label class="input-group-text" for="paciente">Paciente</label>
+          <select id="paciente" class="form-control" [formField]="formulario.paciente">
+            <option value="">Selecione um paciente...</option>
+            @for (paciente of pacientes(); track paciente.id) {
+              <option [value]="paciente.id">
+                {{ paciente.nome }} ({{ formatarCpf(paciente.cpf) }})
+              </option>
+            }
+          </select>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.paciente().dirty() &&
+            formulario.paciente().invalid() &&
+            formulario.paciente().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="exames-seletor"
+          [class.exames-seletor-invalido]="
+            formulario.exames().dirty() && formulario.exames().invalid()
+          "
+        >
+          <div class="exames-seletor-topo">
+            <label class="exames-seletor-titulo" for="busca-exame">Exames</label>
+            <span class="exames-contador">
+              {{ modelo().exames.length }}
+              {{ modelo().exames.length === 1 ? 'selecionado' : 'selecionados' }}
+            </span>
+          </div>
+
+          <div class="exames-busca-wrapper">
+            <input
+              id="busca-exame"
+              class="exames-busca"
+              type="text"
+              placeholder="Buscar exame por nome ou tipo..."
+              [value]="buscaExame()"
+              (input)="atualizarBuscaExame($any($event.target).value)"
+            />
+          </div>
+
+          <div class="exames-lista" role="group" aria-label="Selecionar exames">
+            @for (exame of examesFiltrados(); track exame.id) {
+              <label
+                class="exame-opcao"
+                [class.exame-opcao-selecionada]="exameSelecionado(exame.id)"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="exameSelecionado(exame.id)"
+                  (change)="alternarExame(exame.id, $any($event.target).checked)"
+                />
+                <span class="exame-opcao-nome">{{ exame.nome }}</span>
+                <span class="badge">{{ exame.tipoExame }}</span>
+              </label>
+            } @empty {
+              <p class="exames-vazio">Nenhum exame encontrado.</p>
+            }
+          </div>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.exames().dirty() &&
+            formulario.exames().invalid() &&
+            formulario.exames().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="formulario-card-rodape">
+      <a class="btn btn-secundario" routerLink="/pedido">Cancelar</a>
+      <button type="submit" class="btn btn-primario" [disabled]="formulario().invalid()">
+        <span class="material-symbols-outlined">save</span>
+        <span>Salvar</span>
+      </button>
+    </div>
+  </form>
+</section>

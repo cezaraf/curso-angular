@@ -1,0 +1,15 @@
+.coluna-codigo {
+  width: 160px;
+  font-variant-numeric: tabular-nums;
+}
+
+.coluna-acoes {
+  width: 150px;
+}
+
+@media (max-width: 576px) {
+  .coluna-codigo,
+  .coluna-acoes {
+    width: auto;
+  }
+}

@@ -3,6 +3,8 @@ import {HttpClient} from '@angular/common/http';
 import {environment} from '../../../environments/environment';
 import {catchError, map, Observable} from 'rxjs';
 import {Page, Pageable, PAGEABLE_DEFAULT, TipoExame, TipoExameFiltro} from '../../dto/dto';
+import {extrairMensagemErro} from '../../shared/mensagem.util';
+import {limparParametrosFiltro, tratarErroPdf} from '../../shared/pdf.util';
 
 @Service()
 export class TipoExameService {
@@ -12,7 +14,7 @@ export class TipoExameService {
     return this.client.get<TipoExame>(`${environment.apiUrlBase}/api/v1/tipo-exame/${id}`)
       .pipe(
         catchError(httpError => {
-          throw httpError.error.mensagem
+          throw extrairMensagemErro(httpError)
         })
       )
   }
@@ -31,7 +33,7 @@ export class TipoExameService {
         .pipe(
           map(response => response),
           catchError((httpError) => {
-            throw httpError.error.mensagem
+            throw extrairMensagemErro(httpError)
           })
         )
     } else {
@@ -39,7 +41,7 @@ export class TipoExameService {
         .pipe(
           map(response => response),
           catchError((httpError) => {
-            throw httpError.error.mensagem
+            throw extrairMensagemErro(httpError)
           })
         )
     }
@@ -49,8 +51,26 @@ export class TipoExameService {
     return this.client.delete(`${environment.apiUrlBase}/api/v1/tipo-exame/${id}`)
       .pipe(
         catchError(httpError => {
-          throw httpError.error.mensagem
+          throw extrairMensagemErro(httpError)
         })
       )
+  }
+
+  gerarRelatorioListagem(filtro: TipoExameFiltro = {}): Observable<Blob> {
+    const params = limparParametrosFiltro(filtro);
+    return this.client
+      .get(`${environment.apiUrlBase}/api/v1/tipo-exame/relatorio`, {
+        params,
+        responseType: 'blob',
+      })
+      .pipe(catchError((httpError) => tratarErroPdf(httpError)));
+  }
+
+  gerarRelatorioDetalhe(id: string): Observable<Blob> {
+    return this.client
+      .get(`${environment.apiUrlBase}/api/v1/tipo-exame/${id}/relatorio`, {
+        responseType: 'blob',
+      })
+      .pipe(catchError((httpError) => tratarErroPdf(httpError)));
   }
 }

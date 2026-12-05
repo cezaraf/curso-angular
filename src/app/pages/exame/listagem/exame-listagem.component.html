@@ -1,0 +1,123 @@
+<section class="tabela-card" aria-label="Listagem de exames">
+  <div class="tabela-responsiva">
+    <table class="tabela tabela-empilhavel">
+      <thead>
+        <tr>
+          <th class="coluna-nome" scope="col">
+            <label class="tabela-cabecalho-titulo" for="filtro-nome">Nome</label>
+            <input
+              id="filtro-nome"
+              class="tabela-filtro"
+              #inputFiltroNome
+              type="text"
+              placeholder="Filtrar nome..."
+              (input)="filtrar('nome', inputFiltroNome)"
+            />
+          </th>
+          <th class="coluna-tipo-exame" scope="col">
+            <label class="tabela-cabecalho-titulo" for="filtro-tipo-exame">Tipo de exame</label>
+            <input
+              id="filtro-tipo-exame"
+              class="tabela-filtro"
+              #inputFiltroTipoExame
+              type="text"
+              placeholder="Filtrar tipo de exame..."
+              (input)="filtrar('tipoExame', inputFiltroTipoExame)"
+            />
+          </th>
+          <th scope="col">
+            <span class="tabela-cabecalho-titulo">Descrição</span>
+          </th>
+          <th class="coluna-acoes" scope="col">
+            <span class="tabela-cabecalho-titulo">Ações</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (exame of exames()?.content; track exame.id) {
+          <tr>
+            <td class="coluna-nome" data-label="Nome">{{ exame.nome }}</td>
+            <td class="coluna-tipo-exame" data-label="Tipo de exame">{{ exame.tipoExame }}</td>
+            <td class="coluna-descricao" data-label="Descrição" [title]="exame.descricao">
+              {{ exame.descricao }}
+            </td>
+            <td class="coluna-acoes" data-label="Ações">
+              <div class="acoes-grupo">
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-editar"
+                  title="Editar exame"
+                  aria-label="Editar exame"
+                  (click)="editar(exame)"
+                >
+                  <span class="material-symbols-outlined">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-pdf"
+                  title="Gerar PDF do exame"
+                  aria-label="Gerar PDF do exame"
+                  [disabled]="gerandoPdf()"
+                  (click)="gerarPdf(exame)"
+                >
+                  <span class="material-symbols-outlined">picture_as_pdf</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-excluir"
+                  title="Excluir exame"
+                  aria-label="Excluir exame"
+                  (click)="excluir(exame)"
+                >
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr class="linha-vazia">
+            <td colspan="4">Nenhum exame encontrado.</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">
+            <div class="paginacao">
+              <span class="paginacao-info">
+                @if (totalRegistros() > 0) {
+                  Página {{ paginaAtual() }} de {{ totalPaginas() }} ·
+                  {{ totalRegistros() }}
+                  {{ totalRegistros() === 1 ? 'registro' : 'registros' }}
+                } @else {
+                  Nenhum registro encontrado
+                }
+              </span>
+
+              <div class="paginacao-controles">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  [disabled]="ehParaExibirBotaoAnterior()"
+                  (click)="paginaAnterior()"
+                >
+                  <span class="material-symbols-outlined">chevron_left</span>
+                  <span>Anterior</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  [disabled]="ehParaExibirBotaoProximo()"
+                  (click)="proximaPagina()"
+                >
+                  <span>Próximo</span>
+                  <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>

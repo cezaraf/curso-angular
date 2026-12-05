@@ -1,0 +1,26 @@
+.coluna-cpf {
+  width: 190px;
+  font-variant-numeric: tabular-nums;
+}
+
+.coluna-data {
+  width: 140px;
+  font-variant-numeric: tabular-nums;
+}
+
+.coluna-sexo {
+  width: 160px;
+}
+
+.coluna-acoes {
+  width: 150px;
+}
+
+@media (max-width: 576px) {
+  .coluna-cpf,
+  .coluna-data,
+  .coluna-sexo,
+  .coluna-acoes {
+    width: auto;
+  }
+}

@@ -1,0 +1,121 @@
+<section class="formulario-wrapper" aria-label="Formulário de paciente">
+  <form class="formulario-card" (submit)="enviar($event)" novalidate>
+    <div class="formulario-card-cabecalho">
+      <h3 class="formulario-card-titulo">Dados do paciente</h3>
+    </div>
+
+    <div class="formulario-card-corpo">
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.nome().dirty() && formulario.nome().invalid()"
+        >
+          <label class="input-group-text" for="nome">Nome</label>
+          <input
+            id="nome"
+            class="form-control"
+            type="text"
+            placeholder="Informe o nome completo do paciente"
+            [formField]="formulario.nome"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.nome().dirty() &&
+            formulario.nome().invalid() &&
+            formulario.nome().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.cpf().dirty() && formulario.cpf().invalid()"
+        >
+          <label class="input-group-text" for="cpf">CPF</label>
+          <input
+            id="cpf"
+            class="form-control"
+            type="text"
+            inputmode="numeric"
+            placeholder="11 dígitos numéricos (somente números)"
+            [formField]="formulario.cpf"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.cpf().dirty() &&
+            formulario.cpf().invalid() &&
+            formulario.cpf().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="
+            formulario.dataNascimento().dirty() && formulario.dataNascimento().invalid()
+          "
+        >
+          <label class="input-group-text" for="dataNascimento">Nascimento</label>
+          <input
+            id="dataNascimento"
+            class="form-control"
+            type="date"
+            [formField]="formulario.dataNascimento"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.dataNascimento().dirty() &&
+            formulario.dataNascimento().invalid() &&
+            formulario.dataNascimento().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.sexo().dirty() && formulario.sexo().invalid()"
+        >
+          <label class="input-group-text" for="sexo">Sexo</label>
+          <select id="sexo" class="form-control" [formField]="formulario.sexo">
+            <option value="">Selecione o sexo...</option>
+            <option value="MASCULINO">Masculino</option>
+            <option value="FEMININO">Feminino</option>
+          </select>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.sexo().dirty() &&
+            formulario.sexo().invalid() &&
+            formulario.sexo().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="formulario-card-rodape">
+      <a class="btn btn-secundario" routerLink="/paciente">Cancelar</a>
+      <button type="submit" class="btn btn-primario" [disabled]="formulario().invalid()">
+        <span class="material-symbols-outlined">save</span>
+        <span>Salvar</span>
+      </button>
+    </div>
+  </form>
+</section>

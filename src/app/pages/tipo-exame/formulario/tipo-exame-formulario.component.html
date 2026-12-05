@@ -1,50 +1,97 @@
-<h1>Cadastro de Tipo de Exame</h1>
+<section class="formulario-wrapper" aria-label="Formulário de tipo de exame">
+  <form class="formulario-card" (submit)="enviar($event)" novalidate>
+    <div class="formulario-card-cabecalho">
+      <h3 class="formulario-card-titulo">Dados do tipo de exame</h3>
+    </div>
 
-<form (submit)="enviar($event)" >
-  <table style="margin-left: auto; margin-right: auto; width: 60%">
-    <tr>
-      <td>Código:</td>
-      <td>
-        <input style="width: 100%" type="number" [formField]="formulario.codigo" />
-        @if (formulario.codigo().invalid()) {
-            @for (erro of formulario.codigo().errors(); track $index) {
-              <small>{{erro.message}}</small>
-            }
-        } @else {
-          <small>código válido</small>
-        }
-      </td>
-    </tr>
-    <tr>
-      <td>Nome:</td>
-      <td>
-        <input style="width: 100%" type="text" [formField]="formulario.nome"/>
-        @if (formulario.nome().invalid()) {
-            @for (erro of formulario.nome().errors(); track $index) {
-              <small>{{erro.message}}</small>
-            }
-        } @else {
-          <small>nome válido</small>
-        }
-      </td>
-    </tr>
-    <tr>
-      <td>Descrição:</td>
-      <td>
-        <textarea style="width: 100%" rows="5" [formField]="formulario.descricao"></textarea>
-        @if (formulario.descricao().invalid()) {
-            @for (erro of formulario.descricao().errors(); track $index) {
-              <small>{{erro.message}}</small>
-            }
-        } @else {
-          <small>descrição válida</small>
-        }
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" style="text-align: center">
-        <button type="submit" [disabled]="formulario().invalid()">SALVAR</button>
-      </td>
-    </tr>
-  </table>
-</form>
+    <div class="formulario-card-corpo">
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.codigo().dirty() && formulario.codigo().invalid()"
+        >
+          <label class="input-group-text" for="codigo">Código</label>
+          <input
+            id="codigo"
+            class="form-control"
+            type="number"
+            placeholder="4 dígitos numéricos"
+            [formField]="formulario.codigo"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.codigo().dirty() &&
+            formulario.codigo().invalid() &&
+            formulario.codigo().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.nome().dirty() && formulario.nome().invalid()"
+        >
+          <label class="input-group-text" for="nome">Nome</label>
+          <input
+            id="nome"
+            class="form-control"
+            type="text"
+            placeholder="Informe o nome do tipo de exame"
+            [formField]="formulario.nome"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.nome().dirty() &&
+            formulario.nome().invalid() &&
+            formulario.nome().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group input-group-textarea"
+          [class.input-group-invalido]="
+            formulario.descricao().dirty() && formulario.descricao().invalid()
+          "
+        >
+          <label class="input-group-text" for="descricao">Descrição</label>
+          <textarea
+            id="descricao"
+            class="form-control"
+            rows="5"
+            placeholder="Descreva informações complementares (opcional)"
+            [formField]="formulario.descricao"
+          ></textarea>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.descricao().dirty() &&
+            formulario.descricao().invalid() &&
+            formulario.descricao().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="formulario-card-rodape">
+      <a class="btn btn-secundario" routerLink="/tipo-exame">Cancelar</a>
+      <button type="submit" class="btn btn-primario" [disabled]="formulario().invalid()">
+        <span class="material-symbols-outlined">save</span>
+        <span>Salvar</span>
+      </button>
+    </div>
+  </form>
+</section>

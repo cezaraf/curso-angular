@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.exames-seletor {
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.exames-seletor:focus-within {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.exames-seletor-invalido {
+  border-color: var(--cor-perigo);
+}
+
+.exames-seletor-invalido .exames-seletor-topo {
+  background: var(--cor-perigo-suave);
+  border-bottom-color: var(--cor-perigo);
+}
+
+.exames-seletor-invalido .exames-seletor-titulo {
+  color: var(--cor-perigo);
+}
+
+.exames-seletor-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.exames-seletor-titulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-escura);
+}
+
+.exames-contador {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+.exames-busca-wrapper {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-superficie-suave);
+}
+
+.exames-busca {
+  width: 100%;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  outline: none;
+}
+
+.exames-busca:focus {
+  border-color: var(--cor-primaria);
+}
+
+.exames-lista {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.exame-opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--cor-borda);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.exame-opcao:last-child {
+  border-bottom: 0;
+}
+
+.exame-opcao:hover {
+  background: var(--cor-superficie-suave);
+}
+
+.exame-opcao-selecionada {
+  background: var(--cor-primaria-suave);
+}
+
+.exame-opcao-selecionada:hover {
+  background: var(--cor-primaria-suave);
+}
+
+.exame-opcao input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--cor-primaria);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.exame-opcao-nome {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+}
+
+.exames-vazio {
+  margin: 0;
+  padding: 1.25rem 0.85rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}

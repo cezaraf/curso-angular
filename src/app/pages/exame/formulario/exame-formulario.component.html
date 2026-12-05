@@ -1,0 +1,98 @@
+<section class="formulario-wrapper" aria-label="Formulário de exame">
+  <form class="formulario-card" (submit)="enviar($event)" novalidate>
+    <div class="formulario-card-cabecalho">
+      <h3 class="formulario-card-titulo">Dados do exame</h3>
+    </div>
+
+    <div class="formulario-card-corpo">
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="formulario.nome().dirty() && formulario.nome().invalid()"
+        >
+          <label class="input-group-text" for="nome">Nome</label>
+          <input
+            id="nome"
+            class="form-control"
+            type="text"
+            placeholder="Informe o nome do exame"
+            [formField]="formulario.nome"
+          />
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.nome().dirty() &&
+            formulario.nome().invalid() &&
+            formulario.nome().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group"
+          [class.input-group-invalido]="
+            formulario.tipoExame().dirty() && formulario.tipoExame().invalid()
+          "
+        >
+          <label class="input-group-text" for="tipoExame">Tipo de exame</label>
+          <select id="tipoExame" class="form-control" [formField]="formulario.tipoExame">
+            <option value="">Selecione um tipo de exame...</option>
+            @for (tipo of tiposExame(); track tipo.id) {
+              <option [value]="tipo.id">{{ tipo.codigo }} - {{ tipo.nome }}</option>
+            }
+          </select>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.tipoExame().dirty() &&
+            formulario.tipoExame().invalid() &&
+            formulario.tipoExame().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="campo-grupo">
+        <div
+          class="input-group input-group-textarea"
+          [class.input-group-invalido]="
+            formulario.descricao().dirty() && formulario.descricao().invalid()
+          "
+        >
+          <label class="input-group-text" for="descricao">Descrição</label>
+          <textarea
+            id="descricao"
+            class="form-control"
+            rows="5"
+            placeholder="Descreva informações sobre o exame"
+            [formField]="formulario.descricao"
+          ></textarea>
+        </div>
+        <div class="campo-feedback" aria-live="polite">
+          @if (
+            formulario.descricao().dirty() &&
+            formulario.descricao().invalid() &&
+            formulario.descricao().errors()[0];
+            as erro
+          ) {
+            <small class="campo-erro" [title]="erro.message">{{ erro.message }}</small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="formulario-card-rodape">
+      <a class="btn btn-secundario" routerLink="/exame">Cancelar</a>
+      <button type="submit" class="btn btn-primario" [disabled]="formulario().invalid()">
+        <span class="material-symbols-outlined">save</span>
+        <span>Salvar</span>
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,128 @@
+<section class="tabela-card" aria-label="Listagem de pedidos">
+  <div class="tabela-responsiva">
+    <table class="tabela tabela-empilhavel">
+      <thead>
+        <tr>
+          <th class="coluna-data" scope="col">
+            <label class="tabela-cabecalho-titulo" for="filtro-data-pedido">Data do pedido</label>
+            <input
+              id="filtro-data-pedido"
+              class="tabela-filtro"
+              #inputFiltroDataPedido
+              type="date"
+              (change)="filtrarData('dataPedido', inputFiltroDataPedido)"
+            />
+          </th>
+          <th class="coluna-paciente" scope="col">
+            <label class="tabela-cabecalho-titulo" for="filtro-paciente">Paciente</label>
+            <input
+              id="filtro-paciente"
+              class="tabela-filtro"
+              #inputFiltroPaciente
+              type="text"
+              placeholder="Filtrar paciente..."
+              (input)="filtrar('pacienteNome', inputFiltroPaciente)"
+            />
+          </th>
+          <th scope="col">
+            <span class="tabela-cabecalho-titulo">Exames</span>
+          </th>
+          <th class="coluna-acoes" scope="col">
+            <span class="tabela-cabecalho-titulo">Ações</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pedido of pedidos()?.content; track pedido.id) {
+          <tr>
+            <td class="coluna-data" data-label="Data do pedido">
+              {{ formatarData(pedido.dataPedido) }}
+            </td>
+            <td class="coluna-paciente" data-label="Paciente">{{ pedido.pacienteNome }}</td>
+            <td data-label="Exames">
+              <div class="badges-lista">
+                @for (nomeExame of listarNomesExames(pedido); track $index) {
+                  <span class="badge">{{ nomeExame }}</span>
+                }
+              </div>
+            </td>
+            <td class="coluna-acoes" data-label="Ações">
+              <div class="acoes-grupo">
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-editar"
+                  title="Editar pedido"
+                  aria-label="Editar pedido"
+                  (click)="editar(pedido)"
+                >
+                  <span class="material-symbols-outlined">edit</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-pdf"
+                  title="Gerar PDF do pedido"
+                  aria-label="Gerar PDF do pedido"
+                  [disabled]="gerandoPdf()"
+                  (click)="gerarPdf(pedido)"
+                >
+                  <span class="material-symbols-outlined">picture_as_pdf</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn-icone btn-icone-excluir"
+                  title="Excluir pedido"
+                  aria-label="Excluir pedido"
+                  (click)="excluir(pedido)"
+                >
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr class="linha-vazia">
+            <td colspan="4">Nenhum pedido encontrado.</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">
+            <div class="paginacao">
+              <span class="paginacao-info">
+                @if (totalRegistros() > 0) {
+                  Página {{ paginaAtual() }} de {{ totalPaginas() }} ·
+                  {{ totalRegistros() }}
+                  {{ totalRegistros() === 1 ? 'registro' : 'registros' }}
+                } @else {
+                  Nenhum registro encontrado
+                }
+              </span>
+
+              <div class="paginacao-controles">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  [disabled]="ehParaExibirBotaoAnterior()"
+                  (click)="paginaAnterior()"
+                >
+                  <span class="material-symbols-outlined">chevron_left</span>
+                  <span>Anterior</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  [disabled]="ehParaExibirBotaoProximo()"
+                  (click)="proximaPagina()"
+                >
+                  <span>Próximo</span>
+                  <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+<div class="layout">
+  <aside class="menu">
+    <h1 class="marca">Neovita</h1>
+
+    <nav aria-label="Menu principal">
+      <ul>
+        @for (item of menu; track item.rota) {
+          <li>
+            <a [routerLink]="item.rota" routerLinkActive="ativo">{{ item.rotulo }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="usuario">
+      <span>{{ usuario }}</span>
+      <button type="button" (click)="logout()">Sair</button>
+    </div>
+  </aside>
+
+  <div class="area-conteudo">
+    <header class="cabecalho">
+      <div class="cabecalho-info">
+        <h2 class="cabecalho-titulo">{{ cabecalho().titulo }}</h2>
+        @if (cabecalho().subtitulo) {
+          <p class="cabecalho-subtitulo">{{ cabecalho().subtitulo }}</p>
+        }
+      </div>
+
+      @if (cabecalho().acoes.length > 0) {
+        <div class="cabecalho-acoes">
+          @for (acao of cabecalho().acoes; track acao.rotulo) {
+            @if (acao.rota) {
+              <a
+                class="btn"
+                [class.btn-primario]="acao.variante !== 'secundario'"
+                [class.btn-secundario]="acao.variante === 'secundario'"
+                [routerLink]="acao.rota"
+              >
+                @if (acao.icone) {
+                  <span class="material-symbols-outlined">{{ acao.icone }}</span>
+                }
+                <span>{{ acao.rotulo }}</span>
+              </a>
+            } @else {
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primario]="acao.variante !== 'secundario'"
+                [class.btn-secundario]="acao.variante === 'secundario'"
+                [disabled]="acao.desabilitado?.() ?? false"
+                (click)="acao.aoClicar?.()"
+              >
+                @if (acao.icone) {
+                  <span class="material-symbols-outlined">{{ acao.icone }}</span>
+                }
+                <span>{{ acao.rotulo }}</span>
+              </button>
+            }
+          }
+        </div>
+      }
+    </header>
+
+    <main class="conteudo">
+      <router-outlet (activate)="aoAtivarRota()" (deactivate)="aoDesativarRota()" />
+    </main>
+  </div>
+</div>
