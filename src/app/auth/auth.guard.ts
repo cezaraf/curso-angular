@@ -10,7 +10,9 @@ export const authGuard = createAuthGuard<CanActivateFn>(
     if (authenticated) {
       return true;
     }
-    await keycloak.login({ redirectUri: window.location.origin + state.url });
+    await keycloak.login({
+      redirectUri: new URL(state.url.replace(/^\//, ''), document.baseURI).href,
+    });
     return false;
   },
 );
