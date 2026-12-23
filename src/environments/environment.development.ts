@@ -1,8 +1,8 @@
 export const environment = {
   environmentName: "Desenvolvimento",
-  apiUrlBase: "",
+  apiUrlBase: "/absproxy/4200",
   keycloak: {
-    url: "http://localhost:8180",
+    url: `${window.location.origin}/absproxy/4200`,
     realm: "neovita",
     clientId: "neovita-web"
   }

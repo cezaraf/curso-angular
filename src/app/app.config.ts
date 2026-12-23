@@ -29,7 +29,7 @@ export const appConfig: ApplicationConfig = {
       config: environment.keycloak,
       initOptions: {
         onLoad: 'login-required',
-        silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
+        silentCheckSsoRedirectUri: new URL('silent-check-sso.html', document.baseURI).href,
         pkceMethod: 'S256',
       },
       features: [

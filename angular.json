@@ -58,6 +58,7 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
+              "baseHref": "/absproxy/4200/",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -71,7 +72,9 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "proxyConfig": "proxy.config.json"
+            "host": "0.0.0.0",
+            "proxyConfig": "proxy.config.json",
+            "allowedHosts": [".salus.app.br"]
           },
           "configurations": {
             "production": {

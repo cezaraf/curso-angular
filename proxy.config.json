@@ -1,6 +1,44 @@
 {
-  "/api/**": {
-    "target": "http://localhost:8080",
-    "secure": false
+  "/absproxy/4200/api/": {
+    "target": "http://localhost:8081",
+    "secure": false,
+    "pathRewrite": {
+      "^/absproxy/4200": ""
+    }
+  },
+  "/absproxy/4200/realms/": {
+    "target": "http://localhost:8180",
+    "secure": false,
+    "pathRewrite": {
+      "^/absproxy/4200": ""
+    },
+    "cookiePathRewrite": {
+      "/realms/": "/absproxy/4200/realms/"
+    }
+  },
+  "/absproxy/4200/resources/": {
+    "target": "http://localhost:8180",
+    "secure": false,
+    "pathRewrite": {
+      "^/absproxy/4200": ""
+    }
+  },
+  "/absproxy/4200/js/": {
+    "target": "http://localhost:8180",
+    "secure": false,
+    "pathRewrite": {
+      "^/absproxy/4200": ""
+    }
+  },
+  "/absproxy/4200/admin": {
+    "target": "http://localhost:8180",
+    "secure": false,
+    "pathRewrite": {
+      "^/absproxy/4200": ""
+    },
+    "cookiePathRewrite": {
+      "/admin/": "/absproxy/4200/admin/",
+      "/realms/": "/absproxy/4200/realms/"
+    }
   }
 }

@@ -73,6 +73,6 @@ export class LayoutComponent {
   }
 
   protected logout() {
-    this.keycloak.logout({ redirectUri: window.location.origin });
+    this.keycloak.logout({ redirectUri: document.baseURI });
   }
 }
